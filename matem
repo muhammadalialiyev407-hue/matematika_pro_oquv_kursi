@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101828">
+  <title>Matematika Pro — O‘rganing. Amalda qo‘llang. Natijaga erishing.</title>
+  <style>
+    :root{
+      --navy:#101828;--navy2:#18263d;--blue:#5267f5;--blue2:#7184ff;
+      --cyan:#54d6d0;--ink:#182230;--muted:#667085;--line:#e8ecf3;
+      --bg:#f7f8fc;--white:#fff;--orange:#ffb86b;--shadow:0 18px 55px rgba(16,24,40,.10);
+      --radius:22px
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+    a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:#0b1322;color:#cbd5e1;font-size:12px;padding:8px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:15px}
+    .topbar strong{color:#fff}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(232,236,243,.9)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:19px;letter-spacing:-.5px}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),#8a69ef);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 8px 18px #5267f544}
+    .brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:-5px}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:650;color:#475467}
+    .navlinks a:hover{color:var(--blue)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;font-size:13px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 9px 20px #5267f533}
+    .btn-primary:hover{background:#4055e9}
+    .btn-light{background:#eef0ff;color:var(--blue)}
+    .btn-outline{border:1px solid #d8deea;background:#fff;color:var(--ink)}
+    .menu-btn{display:none;background:#f1f3f9;border:0;border-radius:10px;padding:10px}
+    .hero{background:radial-gradient(circle at 80% 20%,#334c83 0,transparent 30%),linear-gradient(120deg,#101828 0%,#172946 58%,#243b67 100%);color:#fff;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #ffffff17;border-radius:50%;right:-120px;bottom:-310px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center;padding:78px 0 86px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff12;border:1px solid #ffffff20;border-radius:30px;padding:7px 12px;color:#dbe5ff;font-size:11px;font-weight:750;letter-spacing:.5px}
+    .pulse{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 0 5px #54d6d022}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-2.8px;margin:22px 0 20px;max-width:650px}
+    h1 span{color:#8ea0ff}
+    .hero-copy{color:#c1cce0;font-size:16px;max-width:540px;margin:0 0 28px}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .hero .btn{padding:14px 20px}
+    .hero .btn-outline{background:#ffffff12;color:white;border-color:#ffffff30}
+    .hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:34px;color:#c2cde0;font-size:12px}
+    .hero-meta strong{display:block;color:#fff;font-size:20px;line-height:1.2}
+    .hero-art{position:relative;min-height:390px;display:grid;place-items:center}
+    .dashboard{width:min(100%,440px);background:#fff;border:1px solid #ffffff55;border-radius:24px;padding:21px;color:var(--ink);box-shadow:0 30px 80px #0005;transform:rotate(2deg);position:relative;z-index:2}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .dash-title{font-weight:850;font-size:14px}.dash-sub{font-size:10px;color:var(--muted)}
+    .avatar-stack{display:flex}.avatar{width:27px;height:27px;border-radius:50%;border:2px solid white;background:#dbeafe;margin-left:-7px;display:grid;place-items:center;font-size:10px}
+    .progress-card{background:#f5f6ff;border-radius:16px;padding:16px;margin-bottom:12px}
+    .progress-head{display:flex;justify-content:space-between;font-size:11px;font-weight:750}
+    .progress-track{height:7px;background:#e1e5f2;border-radius:9px;margin:12px 0 7px;overflow:hidden}
+    .progress-track i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--blue),#8c7aff);border-radius:9px}
+    .progress-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+    .dash-lessons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .lesson-mini{border:1px solid var(--line);border-radius:13px;padding:12px}
+    .lesson-icon{width:30px;height:30px;border-radius:9px;background:#e9edff;color:var(--blue);display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+    .lesson-mini b{display:block;font-size:11px}.lesson-mini small{font-size:9px;color:var(--muted)}
+    .floating-note{position:absolute;right:-5px;bottom:28px;background:#fff;color:var(--ink);padding:13px 16px;border-radius:15px;box-shadow:var(--shadow);z-index:3;font-size:11px;transform:rotate(-4deg)}
+    .floating-note strong{display:block;font-size:16px;color:#17a879}
+    .trust{background:#fff;border-bottom:1px solid var(--line)}
+    .trust-row{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:22px 0;color:#7b8495;font-size:12px;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:9px;font-weight:700}
+    .trust-icon{width:28px;height:28px;border-radius:9px;background:#f0f2ff;color:var(--blue);display:grid;place-items:center}
+    section{padding:82px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+    .kicker{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
+    h2{font-size:clamp(27px,3.2vw,39px);letter-spacing:-1.3px;line-height:1.2;margin:8px 0 0;color:var(--navy)}
+    .section-desc{color:var(--muted);font-size:13px;max-width:440px;margin:0}
+    .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .course-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
+    .course-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .course-cover{height:166px;padding:20px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+    .cover-blue{background:linear-gradient(135deg,#4b5fe8,#8292ff)}
+    .cover-dark{background:linear-gradient(135deg,#14243b,#3e5d84)}
+    .cover-orange{background:linear-gradient(135deg,#e58a49,#f6bd7d)}
+    .cover-tag{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:#ffffff25;padding:6px 9px;border-radius:30px;width:max-content}
+    .cover-symbol{position:absolute;right:22px;top:25px;font-size:78px;font-weight:900;opacity:.22;line-height:1}
+    .course-cover h3{font-size:21px;line-height:1.2;max-width:220px;margin:0;position:relative}
+    .course-body{padding:19px}
+    .course-meta{display:flex;gap:13px;color:var(--muted);font-size:10px;margin-bottom:12px;flex-wrap:wrap}
+    .course-meta span{display:flex;align-items:center;gap:5px}
+    .course-body p{color:var(--muted);font-size:12px;min-height:40px;margin:0 0 16px}
+    .course-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+    .price{font-size:17px;font-weight:850;color:var(--navy)}.price small{font-size:10px;color:var(--muted);font-weight:500}
+    .course-bottom .btn{padding:9px 13px;font-size:11px}
+    .features{background:#fff}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+    .feature{border:1px solid var(--line);border-radius:17px;padding:20px;background:#fff}
+    .feature-icon{width:42px;height:42px;border-radius:13px;background:#eef0ff;color:var(--blue);display:grid;place-items:center;font-size:19px;margin-bottom:15px}
+    .feature h3{font-size:14px;margin:0 0 7px}.feature p{font-size:11px;color:var(--muted);margin:0}
+    .path-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+    .path-card{background:linear-gradient(145deg,#17253b,#263d64);color:#fff;border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+    .path-card h3{font-size:23px;margin:0 0 8px}.path-card p{font-size:12px;color:#c4d0e3;margin:0 0 22px}
+    .path-stat{display:flex;justify-content:space-between;border-top:1px solid #ffffff20;padding:13px 0;font-size:12px;color:#c4d0e3}.path-stat strong{color:white}
+    .steps{display:grid;gap:18px}
+    .step{display:grid;grid-template-columns:42px 1fr;gap:15px;align-items:start}
+    .step-no{width:42px;height:42px;border-radius:13px;background:#e9edff;color:var(--blue);font-weight:850;display:grid;place-items:center}
+    .step h3{font-size:14px;margin:0 0 4px}.step p{font-size:12px;color:var(--muted);margin:0}
+    .instructor{background:#f0f2ff}
+    .instructor-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+   .mentor-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+}
+
+.mentor-image {
+    position: absolute;
+    width: 75px;
+    height: 85px;
+    object-fit: cover;
+    right: 20px;
+    top: 65px;
+    border-radius: 15px;
+}
+    .teacher-rating{color:#e89a37;font-size:12px;font-weight:800}
+    .quote{font-size:18px;line-height:1.55;font-weight:650;color:#29364b;margin:22px 0}
+    .quote-by{font-size:11px;color:var(--muted)}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+    .plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
+    .plan.featured{border:2px solid var(--blue);box-shadow:0 15px 40px #5267f51c}
+    .popular{position:absolute;right:16px;top:16px;background:#eef0ff;color:var(--blue);font-size:9px;font-weight:850;padding:6px 9px;border-radius:20px}
+    .plan h3{font-size:16px;margin:0}.plan .plan-desc{font-size:11px;color:var(--muted);margin:5px 0 18px}
+    .plan-price{font-size:28px;font-weight:900;letter-spacing:-1px}.plan-price small{font-size:11px;color:var(--muted);font-weight:500}
+    .plan ul{padding:0;list-style:none;margin:20px 0}.plan li{font-size:11px;color:#475467;padding:7px 0;border-bottom:1px solid #f0f1f5}
+    .plan li:before{content:"✓";color:#19a879;font-weight:900;margin-right:9px}
+    .plan .btn{width:100%}
+    .faq{background:#fff}
+    .faq-list{max-width:800px;margin:30px auto 0}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-q{width:100%;padding:18px 0;background:none;border:0;display:flex;justify-content:space-between;text-align:left;font-weight:750;color:var(--ink);font-size:13px}
+    .faq-q span:last-child{color:var(--blue);font-size:20px;transition:.2s}
+    .faq-a{display:none;color:var(--muted);font-size:12px;padding:0 30px 18px 0;max-width:700px}
+    .faq-item.open .faq-a{display:block}.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+    .cta{padding:0 0 80px}
+    .cta-panel{border-radius:25px;padding:43px;background:linear-gradient(110deg,#5267f5,#7966ed);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden;position:relative}
+    .cta-panel:after{content:"∑";position:absolute;font-size:220px;font-weight:900;right:25%;top:-100px;color:#ffffff13}
+    .cta-panel h2{color:#fff;font-size:29px;margin:0 0 8px;position:relative;z-index:1}.cta-panel p{margin:0;color:#e3e6ff;font-size:12px;position:relative;z-index:1}
+    .cta-panel .btn{background:#fff;color:var(--blue);position:relative;z-index:1;white-space:nowrap}
+    footer{background:#0b1322;color:#c3ccda;padding:48px 0 22px}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
+    footer .brand{color:#fff}footer .brand small{color:#9aa8bd}
+    .footer-about{font-size:11px;color:#9aa8bd;max-width:270px;margin-top:15px}
+    footer h4{font-size:11px;color:#fff;margin:5px 0 13px}
+    footer ul{padding:0;list-style:none;margin:0}footer li{font-size:11px;color:#9aa8bd;margin:9px 0}
+    footer a:hover{color:white}.copyright{border-top:1px solid #ffffff18;margin-top:35px;padding-top:18px;font-size:10px;color:#8492a8;display:flex;justify-content:space-between;gap:15px}
+    .modal-backdrop{position:fixed;inset:0;background:#08111f99;display:none;place-items:center;padding:20px;z-index:50}
+    .modal-backdrop.show{display:grid}
+    .modal{width:min(100%,460px);background:#fff;border-radius:22px;padding:26px;box-shadow:0 30px 90px #0005;position:relative;animation:pop .2s ease}
+    @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+    .modal h3{font-size:22px;margin:0 0 5px}.modal p{font-size:12px;color:var(--muted);margin:0 0 18px}
+    .close{position:absolute;right:17px;top:15px;border:0;background:#f1f3f8;border-radius:9px;width:32px;height:32px;font-size:19px}
+    .field{margin:12px 0}.field label{display:block;font-size:10px;font-weight:800;margin-bottom:6px;color:#475467}
+    .field input,.field select{width:100%;padding:12px 13px;border:1px solid #dce1eb;border-radius:10px;outline:0;font:inherit;font-size:12px}
+    .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5267f51c}
+    .modal .btn{width:100%;margin-top:8px}.form-message{display:none;background:#eafaf3;color:#087a50;padding:10px;border-radius:9px;font-size:11px;margin-top:12px}
+    @media(max-width:900px){.navlinks{gap:15px}.hero-grid{gap:25px}.feature-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){
+      .topbar .container{justify-content:center}.topbar .container span:last-child{display:none}
+      .nav{height:66px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;padding:18px 22px 22px;box-shadow:0 15px 20px #10182812;flex-direction:column;align-items:flex-start}
+      .navlinks.show{display:flex}.nav-actions .btn-outline{display:none}
+      .hero-grid{grid-template-columns:1fr;padding:58px 0 55px}.hero-art{min-height:320px}.dashboard{transform:none}.floating-note{right:0;bottom:0}
+      section{padding:60px 0}.section-head{display:block}.section-desc{margin-top:12px}
+      .course-grid,.pricing-grid{grid-template-columns:1fr}.course-cover{height:150px}
+      .path-layout,.instructor-layout{grid-template-columns:1fr;gap:30px}
+      .cta-panel{display:block;padding:30px}.cta-panel .btn{margin-top:20px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+      .copyright{display:block}.copyright span{display:block;margin-top:7px}
+    }
+    @media(max-width:420px){.container{width:min(100% - 28px,1160px)}h1{letter-spacing:-1.8px}.hero-meta{gap:16px}.feature-grid{grid-template-columns:1fr 1fr}.feature{padding:15px}.teacher-card{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>🎓 <strong>Yangi guruhga qabul ochildi</strong> — bilim sari birinchi qadamni bugun qo‘ying</span><span>☎ +998 90 123 45 67</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">∑</span><span>MATEMATIKA PRO<small>ONLINE ACADEMY</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#courses">Kurslar</a><a href="#about">Afzalliklar</a><a href="#path">Ta’lim jarayoni</a><a href="#teachers">Ustozlar</a><a href="#pricing">Narxlar</a>
+      </nav>
+      <div class="nav-actions"><button class="btn btn-outline" data-open-modal>Akkauntga kirish</button><button class="btn btn-primary" data-open-modal>Ro‘yxatdan o‘tish <span>↗</span></button><button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><i class="pulse"></i> ZAMONAVIY ONLAYN TA’LIM PLATFORMASI</div>
+          <h1>Bilimingizni <span>yangi bosqichga</span> olib chiqing.</h1>
+          <p class="hero-copy">Matematika va mantiqiy fikrlashni qulay, interaktiv va tizimli tarzda o‘rganing. Tajribali ustozlar, amaliy topshiriqlar va shaxsiy ta’lim yo‘li — barchasi bir platformada.</p>
+          <div class="hero-ctas"><a href="#courses" class="btn btn-primary">Kurslarni ko‘rish <span>→</span></a><button class="btn btn-outline" data-open-modal>✓ Bepul konsultatsiya</button></div>
+          <div class="hero-meta"><div><strong>1 200+</strong> faol o‘quvchi</div><div><strong>25+</strong> video dars</div><div><strong>96%</strong> mamnunlik darajasi</div></div>
+        </div>
+        <div class="hero-art" aria-label="O‘quvchi kabineti namunaviy ko‘rinishi">
+          <div class="dashboard">
+            <div class="dash-top"><div><div class="dash-title">Mening o‘quv kabinetim</div><div class="dash-sub">Xush kelibsiz, Azizbek! 👋</div></div><div class="avatar-stack"><span class="avatar">A</span><span class="avatar">M</span><span class="avatar">+</span></div></div>
+            <div class="progress-card"><div class="progress-head"><span>Algebra: boshlang‘ichdan yuqori darajagacha</span><b>72%</b></div><div class="progress-track"><i></i></div><div class="progress-foot"><span>18 ta dars yakunlandi</span><span>7 ta dars qoldi</span></div></div>
+            <div class="dash-lessons"><div class="lesson-mini"><div class="lesson-icon">∑</div><b>Algebra asoslari</b><small>12 ta video dars</small></div><div class="lesson-mini"><div class="lesson-icon">△</div><b>Geometriya</b><small>8 ta amaliy dars</small></div><div class="lesson-mini"><div class="lesson-icon">◈</div><b>Test sinovlari</b><small>Natijalar tahlili</small></div><div class="lesson-mini"><div class="lesson-icon">✦</div><b>Jonli uchrashuv</b><small>Keyingi dars: 18:00</small></div></div>
+          </div>
+          <div class="floating-note">Haftalik natija <strong>+24% ↑</strong><span style="color:#667085">Ajoyib davom eting!</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust"><div class="container trust-row"><span>TA’LIM SIFATI — BIZNING USTUVORLIGIMIZ</span><div class="trust-item"><i class="trust-icon">✓</i> Amaliy bilim</div><div class="trust-item"><i class="trust-icon">♧</i> Tajribali ustozlar</div><div class="trust-item"><i class="trust-icon">◷</i> Qulay jadval</div><div class="trust-item"><i class="trust-icon">★</i> Natijaga yo‘naltirilgan</div></div></div>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">Bizning kurslar</div><h2>Maqsadingizga mos kursni tanlang</h2></div><p class="section-desc">Har bir kurs aniq o‘quv dasturi, bosqichma-bosqich darslar va bilimni mustahkamlovchi amaliy mashqlar asosida tuzilgan.</p></div>
+        <div class="course-grid">
+          <article class="course-card"><div class="course-cover cover-blue"><span class="cover-tag">Eng ommabop</span><span class="cover-symbol">∑</span><h3>Matematika: Algebra</h3></div><div class="course-body"><div class="course-meta"><span>◷ 8 hafta</span><span>▣ 24 ta dars</span><span>★ 4.9</span></div><p>Tenglamalar, funksiyalar, tengsizliklar va murakkab masalalarni yechish strategiyalari.</p><div class="course-bottom"><div class="price">299 000 <small>so‘m / oy</small></div><button class="btn btn-light enroll" data-course="Matematika: Algebra">Kursga yozilish →</button></div></div></article>
+          <article class="course-card"><div class="course-cover cover-dark"><span class="cover-tag">Amaliy yo‘nalish</span><span class="cover-symbol">△</span><h3>Geometriya Pro</h3></div><div class="course-body"><div class="course-meta"><span>◷ 6 hafta</span><span>▣ 18 ta dars</span><span>★ 4.8</span></div><p>Planimetriya, stereometriya, chizmalar va isbotlash usullarini puxta o‘zlashtiring.</p><div class="course-bottom"><div class="price">279 000 <small>so‘m / oy</small></div><button class="btn btn-light enroll" data-course="Geometriya Pro">Kursga yozilish →</button></div></div></article>
+          <article class="course-card"><div class="course-cover cover-orange"><span class="cover-tag">Yangi kurs</span><span class="cover-symbol">✦</span><h3>Mantiq va test yechish</h3></div><div class="course-body"><div class="course-meta"><span>◷ 4 hafta</span><span>▣ 16 ta dars</span><span>★ 4.9</span></div><p>Mantiqiy fikrlash, tezkor hisoblash va imtihonlarda vaqtni to‘g‘ri taqsimlash.</p><div class="course-bottom"><div class="price">249 000 <small>so‘m / oy</small></div><button class="btn btn-light enroll" data-course="Mantiq va test yechish">Kursga yozilish →</button></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="about">
+      <div class="container"><div class="section-head"><div><div class="kicker">Nega aynan biz?</div><h2>O‘rganish uchun barcha imkoniyatlar</h2></div><p class="section-desc">Platforma o‘quvchining vaqtini tejash, bilimini muntazam kuzatish va mustaqil ishlash ko‘nikmasini rivojlantirish uchun yaratilgan.</p></div>
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-icon">▶</div><h3>Video darslar</h3><p>Istalgan vaqtda ko‘rish mumkin bo‘lgan tushunarli, sifatli videolar.</p></div>
+          <div class="feature"><div class="feature-icon">✎</div><h3>Amaliy topshiriqlar</h3><p>Har bir mavzudan keyin bilimni tekshiruvchi mashqlar va testlar.</p></div>
+          <div class="feature"><div class="feature-icon">◉</div><h3>Shaxsiy kabinet</h3><p>O‘zlashtirish darajasi, darslar va natijalarni bir joyda kuzating.</p></div>
+          <div class="feature"><div class="feature-icon">♧</div><h3>Ustoz ko‘magi</h3><p>Savollaringizga javob, tavsiya va muntazam fikr-mulohaza oling.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="path"><div class="container path-layout">
+      <div class="path-card"><div class="kicker" style="color:#9eacff">Sizning ta’lim yo‘lingiz</div><h3>Oddiy qadamlar. Katta natijalar.</h3><p>O‘qish jarayonini boshlash uchun murakkab jarayonlar shart emas. Sizga mos kursni tanlang va o‘z sur’atingizda rivojlaning.</p><div class="path-stat"><span>Ta’lim formati</span><strong>Online</strong></div><div class="path-stat"><span>Darslar</span><strong>Video + jonli</strong></div><div class="path-stat"><span>Yordam</span><strong>Ustoz bilan aloqa</strong></div><div class="path-stat"><span>Natija</span><strong>Progress nazorati</strong></div></div>
+      <div><div class="kicker">Qanday ishlaydi?</div><h2>O‘qishni boshlash 4 bosqichda</h2><div class="steps" style="margin-top:27px">
+        <div class="step"><div class="step-no">01</div><div><h3>Kursni tanlang</h3><p>Maqsadingiz va hozirgi bilim darajangizga mos yo‘nalishni belgilang.</p></div></div>
+        <div class="step"><div class="step-no">02</div><div><h3>Ro‘yxatdan o‘ting</h3><p>Ism va telefon raqamingizni qoldiring. Administrator siz bilan bog‘lanadi.</p></div></div>
+        <div class="step"><div class="step-no">03</div><div><h3>Darslarni o‘rganing</h3><p>Video darslarni ko‘ring, topshiriqlarni bajaring va savol bering.</p></div></div>
+        <div class="step"><div class="step-no">04</div><div><h3>Natijangizni kuzating</h3><p>Testlar va shaxsiy progress orqali rivojlanishingizni baholang.</p></div></div>
+      </div></div>
+    </div></section>
+
+    <section class="instructor" id="teachers"><div class="container instructor-layout">
+      <div><div class="kicker">Bizning ustozlar</div><h2>Bilimni tajriba bilan o‘rgating</h2><p class="section-desc" style="margin-top:13px">Darslar nazariyani sodda tushuntirish, ko‘p mashq qilish va har bir o‘quvchining savoliga e’tibor berish tamoyiliga asoslanadi.</p><div class="quote">“Maqsadimiz faqat formulalarni yodlatish emas — o‘quvchida mustaqil fikrlash va masalani tahlil qilish qobiliyatini shakllantirish.”</div><div class="quote-by">— MATEMATIKA PRO ta’lim jamoasi</div></div>
+      <div class="teacher-card"><div class="teacher-avatar"><img src="c:\Users\user\Desktop\photo_2026-12-09_12-08-24.jpg" alt="Bosh mentor"></div><div><h3>Aliyev Muhammadali Akbarjon o'g'li</h3><p>Matematika va geometriya o‘qituvchisi</p><div class="teacher-rating">★★★★★ <span style="color:#667085;font-weight:500">4.9 / 5.0</span></div><p style="margin-top:10px">Mavzularni sodda misollar, vizual tushuntirishlar va amaliy mashqlar bilan yoritadi.</p></div></div>
+    </div></section>
+
+    <section id="pricing"><div class="container"><div class="section-head"><div><div class="kicker">Shaffof narxlar</div><h2>O‘zingizga mos tarifni tanlang</h2></div><p class="section-desc">Quyidagi tariflar namunaviy. Kurs mazmuni va qo‘llab-quvvatlash darajasiga qarab tanlov qiling.</p></div>
+      <div class="pricing-grid">
+        <div class="plan"><h3>Start</h3><p class="plan-desc">Mustaqil o‘rganishni boshlash uchun</p><div class="plan-price">149 000 <small>so‘m / oy</small></div><ul><li>Video darslarga kirish</li><li>Mavzu bo‘yicha materiallar</li><li>Haftalik testlar</li><li>Umumiy natija hisoboti</li></ul><button class="btn btn-outline" data-open-modal>Tarifni tanlash</button></div>
+        <div class="plan featured"><span class="popular">ENG MAQBUL</span><h3>Standard</h3><p class="plan-desc">Ustoz ko‘magi bilan o‘rganish</p><div class="plan-price">299 000 <small>so‘m / oy</small></div><ul><li>Start tarifidagi barcha imkoniyatlar</li><li>Ustoz bilan savol-javob</li><li>Jonli onlayn mashg‘ulot</li><li>Shaxsiy progress tahlili</li></ul><button class="btn btn-primary" data-open-modal>Tarifni tanlash →</button></div>
+        <div class="plan"><h3>Premium</h3><p class="plan-desc">Individual yondashuv istaganlar uchun</p><div class="plan-price">499 000 <small>so‘m / oy</small></div><ul><li>Standard tarifidagi barcha imkoniyatlar</li><li>Individual konsultatsiya</li><li>Shaxsiy o‘quv rejasi</li><li>Ustuvor yordam xizmati</li></ul><button class="btn btn-outline" data-open-modal>Tarifni tanlash</button></div>
+      </div>
+    </div></section>
+
+    <section class="faq" id="faq"><div class="container"><div style="text-align:center"><div class="kicker">Savol-javob</div><h2>Ko‘p beriladigan savollar</h2></div><div class="faq-list">
+      <div class="faq-item open"><button class="faq-q"><span>Kurslarni telefonda ham o‘qish mumkinmi?</span><span>+</span></button><div class="faq-a">Ha. Sayt kompyuter, planshet va smartfon ekranlariga moslashadi. Internet mavjud bo‘lsa, darslarni qulay qurilmangizdan o‘rganishingiz mumkin.</div></div>
+      <div class="faq-item"><button class="faq-q"><span>Kursni boshlash uchun oldindan bilim kerakmi?</span><span>+</span></button><div class="faq-a">Kurs tavsifida kerakli boshlang‘ich daraja ko‘rsatiladi. Ro‘yxatdan o‘tganingizdan so‘ng sizga mos guruhni tanlash bo‘yicha maslahat beriladi.</div></div>
+      <div class="faq-item"><button class="faq-q"><span>Darslarni qayta ko‘rish mumkinmi?</span><span>+</span></button><div class="faq-a">Ha, video darslar kurs davomida shaxsiy kabinetingizda mavjud bo‘ladi. Aniq foydalanish muddati tanlangan tarif shartlariga bog‘liq.</div></div>
+      <div class="faq-item"><button class="faq-q"><span>Sertifikat beriladimi?</span><span>+</span></button><div class="faq-a">Kurs yakuniy topshiriqlari va talablarini bajargan o‘quvchilarga platforma tomonidan kursni tamomlaganlik sertifikati taqdim etilishi mumkin.</div></div>
+    </div></div></section>
+
+    <div class="container cta"><div class="cta-panel"><div><h2>Bugun boshlang — natijangizni ertaga ko‘ring!</h2><p>Bepul konsultatsiya uchun ma’lumotlaringizni qoldiring. Siz bilan bog‘lanamiz.</p></div><button class="btn" data-open-modal>Bepul konsultatsiya olish ↗</button></div></div>
+  </main>
+
+  <footer><div class="container"><div class="footer-grid">
+    <div><a class="brand" href="#home"><span class="brand-mark">∑</span><span>MATEMATIKA PRO<small>ONLINE ACADEMY</small></span></a><p class="footer-about">Zamonaviy onlayn ta’lim orqali bilim va ko‘nikmalarni rivojlantirishga yordam beramiz.</p></div>
+    <div><h4>Platforma</h4><ul><li><a href="#courses">Barcha kurslar</a></li><li><a href="#about">Afzalliklar</a></li><li><a href="#teachers">Ustozlar</a></li><li><a href="#pricing">Tariflar</a></li></ul></div>
+    <div><h4>Yordam</h4><ul><li><a href="#faq">Savol-javob</a></li><li><a href="#" data-open-modal>Konsultatsiya</a></li><li><a href="#path">O‘qish tartibi</a></li></ul></div>
+    <div><h4>Aloqa</h4><ul><li>☎ +998 90 123 45 67</li><li>✉ info@matematikapro.uz</li><li>⌖ Namangan, O‘zbekiston</li><li>Telegram: @matematikapro</li></ul></div>
+  </div><div class="copyright"><span>© 2026 MATEMATIKA PRO. Barcha huquqlar himoyalangan.</span><span>Ta’lim — kelajakka kiritilgan eng yaxshi sarmoya.</span></div></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><button class="close" id="closeModal" aria-label="Yopish">×</button><h3 id="modalTitle">Kursga yozilish</h3><p>Ma’lumotlaringizni qoldiring — administratorimiz siz bilan bog‘lanadi.</p>
+      <form id="leadForm"><div class="field"><label for="name">ISMINGIZ</label><input id="name" name="name" placeholder="Masalan, Azizbek" required minlength="2"></div>
+      <div class="field"><label for="phone">TELEFON RAQAM</label><input id="phone" name="phone" type="tel" placeholder="+998 90 123 45 67" required></div>
+      <div class="field"><label for="course">QIZIQAYOTGAN KURS</label><select id="course" name="course"><option>Matematika: Algebra</option><option>Geometriya Pro</option><option>Mantiq va test yechish</option><option>Hali tanlamadim — maslahat kerak</option></select></div>
+      <button class="btn btn-primary" type="submit">So‘rov yuborish →</button><div class="form-message" id="formMessage">Rahmat! So‘rovingiz qabul qilindi. (Demo shakl — ma’lumot serverga yuborilmaydi.)</div></form>
+    </div>
+  </div>
+  <script>
+    const modal = document.getElementById('modalBackdrop');
+    const courseSelect = document.getElementById('course');
+    function openModal(course){
+      if(course) courseSelect.value = course;
+      modal.classList.add('show');
+      document.body.style.overflow='hidden';
+      setTimeout(()=>document.getElementById('name').focus(),100);
+    }
+    function closeModal(){modal.classList.remove('show');document.body.style.overflow='';}
+    document.querySelectorAll('[data-open-modal]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openModal();}));
+    document.querySelectorAll('.enroll').forEach(el=>el.addEventListener('click',()=>openModal(el.dataset.course)));
+    document.getElementById('closeModal').addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+    document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));
+    document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));
+    document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));
+    document.getElementById('leadForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!e.currentTarget.reportValidity()) return;
+      document.getElementById('formMessage').style.display='block';
+      e.currentTarget.querySelector('button[type="submit"]').textContent='So‘rov qabul qilindi ✓';
+    });
+  </script>
+</body>
+</html>
